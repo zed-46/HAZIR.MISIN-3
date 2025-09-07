@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mühürlü Mektup</title>
+  <!-- El yazısı fontu -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url("https://i.ibb.co/vj1tzcF/mor-papatya.jpg");
+      background-size: cover;
+      background-position: center;
+      font-family: "Georgia", serif;
+    }
+
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 200px;
+      background: #d1a7f5;
+      border: 2px solid #7b1fa2;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #b36de2;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform 1s;
+      transform-origin: top;
+    }
+
+    .paper {
+      position: absolute;
+      top: 100%;
+      left: 5%;
+      width: 90%;
+      height: 220%;
+      background: #fdf3d6;
+      border: 1px solid #c8b87a;
+      text-align: left;
+      padding: 20px;
+      box-sizing: border-box;
+      font-size: 16px;
+      line-height: 1.8;
+      overflow-y: auto;
+      transition: top 1.5s;
+      border-radius: 6px;
+      font-family: "Dancing Script", cursive;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .paper p {
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope.open .paper {
+      top: -20%;
+    }
+
+    /* Mühür */
+    .seal {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 30% 30%, #b71c1c, #7f0000);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      color: #fff3f3;
+      font-weight: bold;
+      user-select: none;
+      transition: transform 0.3s, background 0.3s, opacity 0.5s;
+    }
+
+    .seal.stage1 {
+      background: radial-gradient(circle at 30% 30%, #8b0000, #4a0000);
+      transform: scale(0.95) rotate(-5deg);
+    }
+
+    .seal.stage2 {
+      background: radial-gradient(circle at 30% 30%, #660000, #300000);
+      transform: scale(0.9) rotate(8deg);
+    }
+
+    .seal.broken {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Scrollbar */
+    .paper::-webkit-scrollbar {
+      width: 6px;
+    }
+    .paper::-webkit-scrollbar-thumb {
+      background: #9c27b0;
+      border-radius: 3px;
+    }
+
+    /* Küçük ekranlar için */
+    @media (max-width: 400px) {
+      .envelope {
+        width: 260px;
+        height: 160px;
+      }
+      .paper {
+        font-size: 14px;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope">
+    <div class="flap"></div>
+    <div class="paper">
+      <p>
+Bu Ayrılık, En Güzel Mektubum Olsun
+Ansızın kesişecek gene yollarımız, inanıyorum. Kaç sene sonra, kestiremiyorum. Hiç beklemediğim bir Çarşamba, hiç ummadığım bir kasım, hiç tahmin etmediğim bir sonbaharda. Ya da bir cumartesi sabahı, Akdeniz'e açılan bir şehirde...
+
+Yan-yana eskittiğimiz günlerimiz, geri gelecek ve ben gene sana masal okuyacağım. Ömrümüz azalacak, hayallerimiz çoğalacak. İsmimiz ne dost olacak, ne düşman. Sen gene yaralı olacaksın, ben gene yarana merhem. Ellerin belki daha yaşlanmış olacak ve parmakların kalemi tutarken titreyecek. Gözlerine bakmadan kalemi tutmana yardım edeceğim, her gecenin şiirini birlikte yazacağız. Hasta gecelerin olacak, iliklerini sızlatacak belki ağrılar. Senin canın yandıkça, benim daha çok canım yanacak, susacağım. Sen terleyeceksin, pencereleri açacağım; sen üşüyeceksin üzerine kat kat battaniyeler örteceğim. Uykun gelecek, gözlerini kapayacaksın ve ansızın ayak seslerime uyanacaksın. Başına bir bardak ılık su bırakmadan, üzerini örtmeden, yalnızlığının kanayan tarafına merhem olmadan ayrılmayacağım.
+
+Gözlerin daha dolu olacak o günlerde, biliyorum. Kim bilir ne acıları taşıyacak kirpiklerin. Kim bilir ne feryatları susacak dudaklarının kuru yanları. Sen en güzel dost, sen en huysuz kız çocuğu, sen en naif ayrılık, sen en tatlı geçmişsin. Şimdi kalbine iyi bak.
+      </p>
+    </div>
+    <div class="seal" onclick="crackSeal()">★</div>
+  </div>
+
+  <script>
+    let cracks = 0;
+    function crackSeal() {
+      const seal = document.querySelector(".seal");
+      const envelope = document.querySelector(".envelope");
+      
+      cracks++;
+      if (cracks === 1) {
+        seal.classList.add("stage1");
+      } else if (cracks === 2) {
+        seal.classList.remove("stage1");
+        seal.classList.add("stage2");
+      } else if (cracks === 3) {
+        seal.classList.remove("stage2");
+        seal.classList.add("broken");
+        envelope.classList.add("open");
+      }
+    }
+  </script>
+</body>
+</html>
